@@ -6,7 +6,7 @@ import com.alibaba.ttl.TransmittableThreadLocal;
  * ThreadLocal 工具类
  * @author Siborne
  */
-public class ThreadUtil {
+public class ThreadLocalUtil {
 
     //提供ThreadLocal对象,
     private static final TransmittableThreadLocal THREAD_LOCAL = new TransmittableThreadLocal();
@@ -27,6 +27,6 @@ public class ThreadUtil {
         THREAD_LOCAL.remove();
     }
 
-    private ThreadUtil(){}
+    private ThreadLocalUtil(){}
 
 }

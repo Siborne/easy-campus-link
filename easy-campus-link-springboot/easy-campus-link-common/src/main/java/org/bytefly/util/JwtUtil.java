@@ -77,7 +77,7 @@ public class JwtUtil {
     }
 
     /**
-     * 解析token 例如：claims:{jti=rQRk$yN:7%*Bw}A_A-]M~4#;yGa:a_F{, iss=Siborne, nickname=wangba, sub=wangba, iat=1746108610, exp=1746713410}
+     * 解析GlobalExceptionHandlertoken 例如：claims:{jti=rQRk$yN:7%*Bw}A_A-]M~4#;yGa:a_F{, iss=Siborne, nickname=wangba, sub=wangba, iat=1746108610, exp=1746713410}
      *
      * @param token jwt token
      * @return Claims
