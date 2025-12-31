@@ -14,4 +14,14 @@ public class TestController {
         return str;
     }
 
+    @GetMapping("info")
+    public String info(){
+        return "加密数据信息";
+    }
+
+    @GetMapping("info2")
+    public String info2(){
+        return "公开数据信息";
+    }
+
 }

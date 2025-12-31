@@ -12,8 +12,8 @@
     <groupId>org.bytefly</groupId>
     <artifactId>easy-campus-link-server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>easy-Campus-Link-server</name>
-    <description>easy-Campus-Link-server</description>
+    <name>easy-campus-link-server</name>
+    <description>easy-campus-link-server</description>
 
     <properties>
         <java.version>17</java.version>

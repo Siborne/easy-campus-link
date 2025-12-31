@@ -51,7 +51,6 @@
         <jakarta-api.version>4.0.2</jakarta-api.version>
         <poi.version>5.4.0</poi.version>
         <mysql-connector-j.version>9.2.0</mysql-connector-j.version>
-        <mybatis-flex.version>1.10.9</mybatis-flex.version>
         <transmittable-thread-local.version>2.14.4</transmittable-thread-local.version>
         <hutool.version>5.8.39</hutool.version>
         <mybatis-spring-boot-starter.version>3.0.4</mybatis-spring-boot-starter.version>
@@ -62,6 +61,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!-- Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
         <!-- WebSocket -->
         <dependency>

@@ -6,6 +6,7 @@ import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.bytefly.result.Result;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -15,6 +16,7 @@ import java.util.Arrays;
 
 /**
  * 全局Controller切面编程，用于记录前端执行了哪个方法和传递的参数
+ *
  * @author Siborne
  */
 @Aspect
@@ -24,7 +26,8 @@ public class GlobalLoggingAspect {
 
     // 匹配所有Controller包下的公共方法
     @Pointcut("execution(public * org.bytefly.controller..*.*(..))")
-    public void controllerMethods() {}
+    public void controllerMethods() {
+    }
 
     // 前置通知：记录方法调用信息
     @Before("controllerMethods()")
@@ -65,6 +68,19 @@ public class GlobalLoggingAspect {
     @AfterReturning(pointcut = "controllerMethods()", returning = "result")
     public void logAfterReturning(JoinPoint joinPoint, Object result) {
         log.info("===== 请求结束 =====");
-        log.info("返回结果: {}", result);
+        if (result != null) {
+            Result res = (Result) result;
+            if (res.getData().toString().length() >= 200) {
+                String info = "{" + res.getCode() + "," +
+                        res.getMsg() + "," +
+                        res.getData().toString().substring(0, 200) + "...[hasMore]" + "," +
+                        res.getExtra() + "," +
+                        res.getTimestamp() + "}";
+                log.info("返回结果: {}", info);
+            } else {
+                log.info("返回结果: {}", res);
+            }
+        }
+
     }
 }
