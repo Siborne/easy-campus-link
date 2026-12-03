@@ -1,0 +1,68 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": { "navigationBarTitleText": "校园互助" }
+    },
+    {
+      "path": "pages/task/list",
+      "style": { "navigationBarTitleText": "大厅" }
+    },
+    {
+      "path": "pages/task/detail",
+      "style": { "navigationBarTitleText": "任务详情" }
+    },
+    {
+      "path": "pages/task/publish",
+      "style": { "navigationBarTitleText": "发布" }
+    },
+    {
+      "path": "pages/message/index",
+      "style": { "navigationBarTitleText": "消息" }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": { "navigationBarTitleText": "我的" }
+    },
+    {
+      "path": "pages/profile/certification",
+      "style": { "navigationBarTitleText": "学生认证" }
+    },
+    {
+      "path": "pages/ranking/index",
+      "style": { "navigationBarTitleText": "榜单" }
+    },
+    {
+      "path": "pages/task/mine",
+      "style": { "navigationBarTitleText": "我的任务" }
+    },
+    {
+      "path": "pages/notice/index",
+      "style": { "navigationBarTitleText": "通知" }
+    },
+    {
+      "path": "pages/login/index",
+      "style": { "navigationBarTitleText": "登录" }
+    }
+  ],
+  "tabBar": {
+    "color": "#91a398",
+    "selectedColor": "#159455",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "小院" },
+      { "pagePath": "pages/task/list", "text": "大厅" },
+      { "pagePath": "pages/task/publish", "text": "发布" },
+      { "pagePath": "pages/message/index", "text": "消息" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校园互助",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f8fbf5",
+    "backgroundTextStyle": "dark"
+  }
+}
