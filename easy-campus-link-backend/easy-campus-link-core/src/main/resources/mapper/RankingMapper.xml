@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.bytefly.core.mapper.RankingMapper">
+
+    <select id="pointsRanking" resultType="java.util.Map">
+        SELECT u.id AS userId, u.nickname, u.avatar_url AS avatarUrl,
+               COALESCE(SUM(CASE WHEN l.amount &gt; 0 THEN l.amount ELSE 0 END), 0) AS score
+        FROM app_user u
+        LEFT JOIN points_ledger l ON l.user_id = u.id
+        <if test="from != null">
+            AND l.created_at &gt;= #{from}
+        </if>
+        WHERE u.deleted = 0
+        <if test="schoolId != null">
+            AND u.school_id = #{schoolId}
+        </if>
+        GROUP BY u.id, u.nickname, u.avatar_url
+        ORDER BY score DESC, u.id ASC
+        LIMIT #{limit}
+    </select>
+
+    <select id="completionRanking" resultType="java.util.Map">
+        SELECT u.id AS userId, u.nickname, u.avatar_url AS avatarUrl, COUNT(t.id) AS score
+        FROM app_user u
+        JOIN task t ON t.status = 'COMPLETED' AND t.deleted = 0
+            AND (
+                (t.task_type = 'NEED' AND t.accepted_user_id = u.id)
+                OR
+                (t.task_type = 'OFFER' AND t.publisher_id = u.id)
+            )
+        <if test="from != null">
+            AND t.completed_at &gt;= #{from}
+        </if>
+        WHERE u.deleted = 0
+        <if test="schoolId != null">
+            AND u.school_id = #{schoolId}
+        </if>
+        GROUP BY u.id, u.nickname, u.avatar_url
+        ORDER BY score DESC, u.id ASC
+        LIMIT #{limit}
+    </select>
+
+    <select id="ratingRanking" resultType="java.util.Map">
+        SELECT u.id AS userId, u.nickname, u.avatar_url AS avatarUrl,
+               ROUND(AVG(r.score), 2) AS score, COUNT(r.id) AS reviewCount
+        FROM app_user u
+        JOIN review r ON r.rated_user_id = u.id
+        <if test="from != null">
+            AND r.created_at &gt;= #{from}
+        </if>
+        WHERE u.deleted = 0
+        <if test="schoolId != null">
+            AND u.school_id = #{schoolId}
+        </if>
+        GROUP BY u.id, u.nickname, u.avatar_url
+        HAVING COUNT(r.id) &gt; 0
+        ORDER BY score DESC, reviewCount DESC, u.id ASC
+        LIMIT #{limit}
+    </select>
+</mapper>

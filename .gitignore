@@ -34,3 +34,32 @@ build/
 
 ### person ###
 /**/spring.log
+
+### local runtime ###
+*.log
+*.log.err
+*.err.log
+logs/
+node_modules/
+easy-campus-link-front/*/dist/
+easy-campus-link-front/*/node_modules/
+easy-campus-link-front/**/e2e/debug.mjs
+debug-*.mjs
+debug-*.png
+preview.cjs
+*-new-*.png
+*.tsbuildinfo
+.env
+.env.local
+ws-*.mjs
+miniapp-debug.png
+*.vue.js
+*.spec.js
+
+### old prototype (local reference only) ###
+reference/
+
+### local IDE / build noise ###
+.idea/
+*.iml
+*.log.err

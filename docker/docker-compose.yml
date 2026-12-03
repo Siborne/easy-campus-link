@@ -1,0 +1,87 @@
+name: easy-campus-link
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: easy-campus-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: easy_campus_link
+      TZ: Asia/Shanghai
+    ports:
+      - "${MYSQL_PORT:-3308}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    container_name: easy-campus-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: easy-campus-mailhog
+    ports:
+      - "${MAILHOG_SMTP_PORT:-1025}:1025"
+      - "${MAILHOG_UI_PORT:-8025}:8025"
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    container_name: easy-campus-seaweedfs
+    command: server -dir=/data -s3 -s3.port=9000 -s3.config=/etc/seaweedfs/s3.json
+    ports:
+      - "127.0.0.1:${S3_PORT:-9000}:9000"
+    volumes:
+      - seaweedfs-data:/data
+      - ./seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9333/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  seaweedfs-init:
+    image: chrislusf/seaweedfs:latest
+    container_name: easy-campus-seaweedfs-init
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if ! weed shell -master=seaweedfs:9333 <<'EOF'
+        s3.bucket.create -name campus -owner campus
+        EOF
+        then
+          echo "Bucket campus already exists, continuing"
+        fi
+        curl --http1.1 -sS --fail --retry 10 --retry-delay 2 --retry-connrefused \
+          --aws-sigv4 "aws:amz:us-east-1:s3" \
+          --user "campus:campus-secret" \
+          -X PUT \
+          -H "Expect:" \
+          -H "Content-Type: application/json" \
+          --data '{"Version":"2012-10-17","Statement":[{"Sid":"PublicRead","Effect":"Allow","Principal":"*","Action":["s3:GetObject"],"Resource":["arn:aws:s3:::campus/*"]}]}' \
+          "http://seaweedfs:9000/campus?policy"
+        echo "SeaweedFS bucket campus is ready"
+    restart: "no"
+
+volumes:
+  mysql-data:
+  redis-data:
+  seaweedfs-data:

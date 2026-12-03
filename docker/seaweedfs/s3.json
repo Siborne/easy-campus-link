@@ -1,0 +1,20 @@
+{
+  "identities": [
+    {
+      "name": "campus",
+      "credentials": [
+        {
+          "accessKey": "campus",
+          "secretKey": "campus-secret"
+        }
+      ],
+      "actions": [
+        "Admin",
+        "Read",
+        "Write",
+        "List",
+        "Tagging"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.bytefly.core.mapper.DashboardMapper">
+
+    <select id="dailyTaskTrend" resultType="java.util.Map">
+        SELECT DATE(created_at) AS task_day, COUNT(*) AS task_total
+        FROM task
+        WHERE deleted = 0
+          AND created_at &gt;= #{from}
+        <if test="schoolId != null">
+            AND school_id = #{schoolId}
+        </if>
+        GROUP BY DATE(created_at)
+        ORDER BY task_day ASC
+    </select>
+
+    <select id="taskStatusDistribution" resultType="java.util.Map">
+        SELECT status, COUNT(*) AS total
+        FROM task
+        WHERE deleted = 0
+        <if test="schoolId != null">
+            AND school_id = #{schoolId}
+        </if>
+        GROUP BY status
+        ORDER BY total DESC
+    </select>
+
+    <select id="taskTypeDistribution" resultType="java.util.Map">
+        SELECT task_type AS taskType, COUNT(*) AS total
+        FROM task
+        WHERE deleted = 0
+        <if test="schoolId != null">
+            AND school_id = #{schoolId}
+        </if>
+        GROUP BY task_type
+        ORDER BY total DESC
+    </select>
+</mapper>

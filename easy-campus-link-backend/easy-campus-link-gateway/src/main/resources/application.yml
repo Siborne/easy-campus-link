@@ -1,0 +1,23 @@
+server:
+  port: ${GATEWAY_PORT:8088}
+
+spring:
+  application:
+    name: easy-campus-link-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: campus-api
+          uri: ${CAMPUS_API_URI:http://localhost:8080}
+          predicates:
+            - Path=/api/**
+        - id: campus-ws
+          uri: ws://${CAMPUS_API_HOST:localhost}:${CAMPUS_API_PORT:8080}
+          predicates:
+            - Path=/ws/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
