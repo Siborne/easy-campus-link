@@ -6,12 +6,23 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 
 界面采用清新绿与暖黄的渐变主题，管理端和小程序端保持一致的轻盈校园感。
 
+[![Easy Campus Link Landing](docs/screenshots/landing-home.png)](https://siborne.top/easy-campus-link/)
+
+> 想看完整的产品介绍、互助流程和界面展示？访问 **[Easy Campus Link 在线介绍页 →](https://siborne.top/easy-campus-link/)**
+
 [![Java](https://img.shields.io/badge/Java-21-2ea44f?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4-6db33f?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![uni-app](https://img.shields.io/badge/uni--app-3-2b9939)](https://uniapp.dcloud.net.cn/)
 [![License](https://img.shields.io/badge/License-MIT-2aa866)](./LICENSE)
-[![Landing](https://img.shields.io/badge/Landing-Online-f2c455)](https://siborne.top/easy-campus-link/)
+
+## 项目介绍
+
+Easy Campus Link 把校园里的需求与能力放进同一个大厅：同学可以发布「Ta需要」，也可以发布「Ta能帮」。平台负责匹配、沟通、积分与评价，不介入线上支付，让线下互助更简单、更有信任感。
+
+项目由三部分组成：面向同学的 **微信小程序**、面向校园大使和平台运营的 **管理端**，以及提供鉴权、任务、积分和消息能力的 **Java 后端**。当前已覆盖完整任务生命周期、学生认证、积分账本、排行榜、私信通知与学校级权限隔离。
+
+**[打开在线产品介绍页 →](https://siborne.top/easy-campus-link/)** ｜ [查看技术架构](#技术架构) ｜ [快速启动](#快速启动)
 
 ## 产品概览
 
@@ -24,10 +35,6 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 | 冻结、转移、积分账本、多维度排行榜 | 学号与凭证审核，认证身份优先展示 | 私信、WebSocket 实时推送、站内通知 |
 
 ## 界面预览
-
-| Landing 页 |
-|---|
-| ![Landing 页](docs/screenshots/landing-home.png)<br>在线预览：https://siborne.top/easy-campus-link/ |
 
 ### 管理端
 
