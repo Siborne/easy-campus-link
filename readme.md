@@ -10,7 +10,8 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4-6db33f?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![uni-app](https://img.shields.io/badge/uni--app-3-2b9939)](https://uniapp.dcloud.net.cn/)
-[![License](https://img.shields.io/badge/License-Private-f2c455)](#)
+[![License](https://img.shields.io/badge/License-MIT-2aa866)](./LICENSE)
+[![Landing](https://img.shields.io/badge/Landing-GitHub_Pages-f2c455)](https://siborne.github.io/easy-campus-link/)
 
 ## 产品概览
 
@@ -26,43 +27,27 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 
 | Landing 页 |
 |---|
-| ![Landing 页](docs/screenshots/landing-home.png)<br>项目介绍与产品入口，直接打开 `landing/index.html` 即可预览 |
+| ![Landing 页](docs/screenshots/landing-home.png)<br>在线预览：https://siborne.github.io/easy-campus-link/ |
 
 ### 管理端
 
-| 登录与看板 | 社区运营 |
-|---|---|
-| ![管理端登录](docs/screenshots/admin-login.png)<br>账号密码 + 图形验证码 | ![管理端数据看板](docs/screenshots/admin-dashboard.png)<br>ECharts 真实运营指标 |
-| ![管理端用户管理](docs/screenshots/admin-users.png)<br>用户与积分管理 | ![管理端任务管理](docs/screenshots/admin-tasks.png)<br>任务状态与强制关闭 |
-
-| 审核与治理 | 平台配置 |
-|---|---|
-| ![管理端学生认证](docs/screenshots/admin-certifications.png)<br>学生认证审核 | ![管理端举报处理](docs/screenshots/admin-reports.png)<br>举报处理 |
-| ![管理端公告管理](docs/screenshots/admin-announcements.png)<br>校园公告 | ![管理端榜单管理](docs/screenshots/admin-rankings.png)<br>多维度榜单 |
-
-| 学校与分类 | 系统与审计 |
-|---|---|
-| ![管理端学校管理](docs/screenshots/admin-schools.png)<br>学校与校园大使 | ![管理端分类管理](docs/screenshots/admin-categories.png)<br>大厅分类配置 |
-| ![管理端系统配置](docs/screenshots/admin-configs.png)<br>业务参数配置 | ![管理端审计日志](docs/screenshots/admin-audit.png)<br>关键操作留痕 |
+| 登录与看板 | 社区运营 | 审核与治理 |
+|---|---|---|
+| ![管理端登录](docs/screenshots/admin-login.png)<br>账号密码 + 图形验证码 | ![管理端数据看板](docs/screenshots/admin-dashboard.png)<br>ECharts 真实运营指标 | ![管理端用户管理](docs/screenshots/admin-users.png)<br>用户与积分管理 |
+| ![管理端任务管理](docs/screenshots/admin-tasks.png)<br>任务状态与强制关闭 | ![管理端学生认证](docs/screenshots/admin-certifications.png)<br>学生认证审核 | ![管理端举报处理](docs/screenshots/admin-reports.png)<br>举报处理 |
+| ![管理端公告管理](docs/screenshots/admin-announcements.png)<br>校园公告 | ![管理端榜单管理](docs/screenshots/admin-rankings.png)<br>多维度榜单 | ![管理端学校管理](docs/screenshots/admin-schools.png)<br>学校与校园大使 |
+| ![管理端分类管理](docs/screenshots/admin-categories.png)<br>大厅分类配置 | ![管理端系统配置](docs/screenshots/admin-configs.png)<br>业务参数配置 | ![管理端审计日志](docs/screenshots/admin-audit.png)<br>关键操作留痕 |
 
 看板包含近 7 天发布趋势、任务状态分布、完成率和 `Ta需要 / Ta能帮` 数量，数据来自 `GET /api/v1/admin/dashboard/metrics`。学校管理员登录时自动只统计本校数据。
 
 ### 小程序端
 
-| 登录与首页 | 大厅与详情 |
-|---|---|
-| ![小程序登录](docs/screenshots/miniapp-login.png)<br>账号登录、注册与微信登录 | ![小程序首页](docs/screenshots/miniapp-home.png)<br>公告、最新任务与快捷发布 |
-| ![小程序大厅](docs/screenshots/miniapp-hall.png)<br>Ta需要 / Ta能帮双分类 | ![小程序任务详情](docs/screenshots/miniapp-task-detail.png)<br>悬赏、期限与申请入口 |
-
-| 申请与发布 | 榜单与消息 |
-|---|---|
-| ![小程序申请列表](docs/screenshots/miniapp-applications.png)<br>申请人认证标识 | ![小程序发布](docs/screenshots/miniapp-publish.png)<br>发布需求或帮助 |
-| ![小程序榜单](docs/screenshots/miniapp-ranking.png)<br>积分 / 完成 / 好评榜 | ![小程序消息](docs/screenshots/miniapp-messages.png)<br>文字与图片私信 |
-
-| 个人中心与认证 | 任务与通知 |
-|---|---|
-| ![小程序个人中心](docs/screenshots/miniapp-profile.png)<br>积分、认证与设置 | ![小程序学生认证](docs/screenshots/miniapp-certification.png)<br>学号与凭证提交 |
-| ![小程序我的任务](docs/screenshots/miniapp-my-tasks.png)<br>发布、帮助与申请 | ![小程序通知](docs/screenshots/miniapp-notifications.png)<br>站内通知与未读状态 |
+| 登录与首页 | 大厅与详情 | 申请与发布 |
+|---|---|---|
+| ![小程序登录](docs/screenshots/miniapp-login.png)<br>账号登录、注册与微信登录 | ![小程序首页](docs/screenshots/miniapp-home.png)<br>公告、最新任务与快捷发布 | ![小程序大厅](docs/screenshots/miniapp-hall.png)<br>Ta需要 / Ta能帮双分类 |
+| ![小程序任务详情](docs/screenshots/miniapp-task-detail.png)<br>悬赏、期限与申请入口 | ![小程序申请列表](docs/screenshots/miniapp-applications.png)<br>申请人认证标识 | ![小程序发布](docs/screenshots/miniapp-publish.png)<br>发布需求或帮助 |
+| ![小程序榜单](docs/screenshots/miniapp-ranking.png)<br>积分 / 完成 / 好评榜 | ![小程序消息](docs/screenshots/miniapp-messages.png)<br>文字与图片私信 | ![小程序个人中心](docs/screenshots/miniapp-profile.png)<br>积分、认证与设置 |
+| ![小程序学生认证](docs/screenshots/miniapp-certification.png)<br>学号与凭证提交 | ![小程序我的任务](docs/screenshots/miniapp-my-tasks.png)<br>发布、帮助与申请 | ![小程序通知](docs/screenshots/miniapp-notifications.png)<br>站内通知与未读状态 |
 
 未认证学生可以正常浏览、发布和接单，仅在申请列表中展示「未认证」标识：
 
@@ -143,7 +128,11 @@ easy-campus-link/
 
 ### Landing 页
 
-`landing/index.html` 是独立静态页面，无需构建。直接双击打开即可，也可以部署到任意静态托管服务。
+`landing/index.html` 是独立静态页面，无需构建。推送到 `main` 后由 GitHub Actions 自动发布到 GitHub Pages：
+
+https://siborne.github.io/easy-campus-link/
+
+工作流位于 `.github/workflows/pages.yml`，只发布 `landing/` 和 `docs/screenshots/`，不会暴露后端配置或源码构建产物。
 
 ## 快速启动
 
