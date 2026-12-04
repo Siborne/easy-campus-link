@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { adminApi, type DashboardMetrics, type RankingRow } from '@/api'
 import EChart from '@/components/EChart.vue'
+import campusLogin from '@/assets/admin-login-campus.jpg'
 
 const router = useRouter()
 const stats = ref<Record<string, number>>({})
@@ -126,6 +127,8 @@ const offerCount = computed(() =>
 <template>
   <div class="page dashboard">
     <section class="welcome-card">
+      <img class="welcome-photo" :src="campusLogin" alt="校园互助场景">
+      <span class="welcome-shade" />
       <div>
         <p class="eyebrow">GOOD MORNING · CAMPUS</p>
         <h2>今天也有人在等一句「我来帮你」</h2>
@@ -276,15 +279,38 @@ const offerCount = computed(() =>
   border-radius: 26px;
   overflow: hidden;
   color: #f4fff7;
-  background:
-    radial-gradient(circle at 88% 12%, rgb(247 215 116 / 32%), transparent 34%),
-    linear-gradient(135deg, #238254, #166345 62%, #11503d);
+  background: #166345;
   box-shadow: 0 24px 60px rgb(24 82 53 / 20%);
+}
+
+.welcome-photo,
+.welcome-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.welcome-photo {
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.welcome-shade {
+  background:
+    radial-gradient(circle at 88% 12%, rgb(247 215 116 / 20%), transparent 34%),
+    linear-gradient(105deg, rgb(15 84 55 / 96%) 0%, rgb(20 99 65 / 90%) 46%, rgb(26 117 74 / 52%) 100%);
+}
+
+.welcome-card > div:not(.welcome-art) {
+  position: relative;
+  z-index: 2;
 }
 
 .welcome-card::after {
   content: "";
   position: absolute;
+  z-index: 1;
   right: -80px;
   bottom: -160px;
   width: 420px;

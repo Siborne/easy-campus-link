@@ -51,6 +51,7 @@ preview.cjs
 *.tsbuildinfo
 .env
 .env.local
+.vite/
 ws-*.mjs
 miniapp-debug.png
 *.vue.js

@@ -2,6 +2,7 @@
 import { onShow } from '@dcloudio/uni-app'
 import { ref } from 'vue'
 import { taskApi, type Task } from '@/api'
+import { taskCover } from '@/utils/task-cover'
 
 const tab = ref<'published' | 'helping' | 'applications'>('published')
 const publishedType = ref<'NEED' | 'OFFER'>('NEED')
@@ -56,18 +57,25 @@ onShow(load)
 
     <template v-if="tab !== 'applications'">
       <view v-for="task in tasks" :key="task.id" class="card task" @click="uni.navigateTo({ url: `/pages/task/detail?id=${task.id}` })">
-        <view class="row">
-          <text :class="['type', task.taskType === 'NEED' ? 'type-need' : 'type-offer']">
-            {{ task.taskType === 'NEED' ? '🌱 Ta需要' : '🌻 Ta能帮' }}
-          </text>
-          <text class="status">{{ task.status }}</text>
+        <view class="task-body">
+          <view class="task-copy">
+            <view class="row">
+              <text :class="['type', task.taskType === 'NEED' ? 'type-need' : 'type-offer']">
+                {{ task.taskType === 'NEED' ? '🌱 Ta需要' : '🌻 Ta能帮' }}
+              </text>
+            </view>
+            <text class="title">{{ task.title }}</text>
+            <view class="meta-row">
+              <text class="points">{{ task.rewardPoints }} 积分</text>
+              <text class="meta">{{ task.expiresAt }}</text>
+            </view>
+            <view class="task-actions">
+              <text class="status">{{ task.status }}</text>
+              <button v-if="task.status === 'OPEN'" size="mini" class="cancel" @click.stop="cancel(task)">取消任务</button>
+            </view>
+          </view>
+          <image class="task-cover" :src="taskCover(task)" mode="aspectFill" />
         </view>
-        <text class="title">{{ task.title }}</text>
-        <view class="meta-row">
-          <text class="points">{{ task.rewardPoints }} 积分</text>
-          <text class="meta">{{ task.expiresAt }}</text>
-        </view>
-        <button v-if="task.status === 'OPEN'" size="mini" class="cancel" @click.stop="cancel(task)">取消任务</button>
       </view>
       <view v-if="!tasks.length" class="empty"><text class="empty-icon">🌿</text><text>这里还没有留下小事的痕迹</text></view>
     </template>
@@ -139,6 +147,28 @@ onShow(load)
   gap: 12rpx;
 }
 
+.task-body {
+  display: flex;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+
+.task-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.task-cover {
+  width: 138rpx;
+  height: 138rpx;
+  flex: none;
+  border-radius: 18rpx;
+  background: #f2f8f3;
+}
+
 .subtabs {
   display: flex;
   gap: 10rpx;
@@ -164,6 +194,7 @@ onShow(load)
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12rpx;
 }
 
 .type {
@@ -184,6 +215,7 @@ onShow(load)
 }
 
 .status {
+  flex: none;
   color: #b18a2d;
   font-size: 18rpx;
 }
@@ -198,6 +230,13 @@ onShow(load)
   display: flex;
   align-items: center;
   gap: 14rpx;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
 }
 
 .points {
@@ -218,8 +257,7 @@ onShow(load)
 }
 
 .cancel {
-  align-self: flex-end;
-  margin: 4rpx 0 0;
+  margin: 0;
   padding: 0 20rpx;
   height: 52rpx;
   line-height: 52rpx;

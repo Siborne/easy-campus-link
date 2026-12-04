@@ -67,6 +67,8 @@ const wechatLogin = async () => {
     <view class="glow glow-two" />
 
     <view class="hero">
+      <image class="hero-photo" src="/static/campus-hero.jpg" mode="aspectFill" />
+      <view class="hero-photo-shade" />
       <view class="logo">校</view>
       <text class="brand">EASY CAMPUS</text>
       <text class="title">把小事交给<text class="accent">同校的人</text></text>
@@ -149,7 +151,39 @@ const wechatLogin = async () => {
   display: flex;
   flex-direction: column;
   gap: 14rpx;
-  margin: 10rpx 14rpx 54rpx;
+  margin: 10rpx 0 34rpx;
+  padding: 30rpx 26rpx 34rpx;
+  border-radius: 34rpx;
+  overflow: hidden;
+  background: #1c6d48;
+  box-shadow: 0 22rpx 50rpx rgb(26 104 68 / 18%);
+}
+
+.hero-photo,
+.hero-photo-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-photo-shade {
+  background:
+    linear-gradient(180deg, rgb(10 68 45 / 24%) 0%, rgb(10 68 45 / 46%) 100%),
+    linear-gradient(115deg, rgb(12 82 54 / 92%) 0%, rgb(19 104 68 / 82%) 52%, rgb(31 121 75 / 52%) 100%);
+}
+
+.hero > .logo,
+.hero > .brand,
+.hero > .title,
+.hero > .subtitle {
+  position: relative;
+  z-index: 1;
 }
 
 .logo {
@@ -158,8 +192,8 @@ const wechatLogin = async () => {
   display: grid;
   place-items: center;
   border-radius: 25rpx;
-  background: linear-gradient(145deg, #2fb96a, #16884d);
-  color: #fff;
+  background: linear-gradient(145deg, #fbe7a1, #f2bf4d);
+  color: #14532d;
   font-size: 34rpx;
   font-weight: 800;
   box-shadow: 0 14rpx 28rpx rgb(26 137 78 / 24%);
@@ -167,14 +201,14 @@ const wechatLogin = async () => {
 
 .brand {
   margin-top: 10rpx;
-  color: #7e9a87;
+  color: rgb(245 255 248 / 66%);
   font-size: 18rpx;
   font-weight: 700;
   letter-spacing: 4rpx;
 }
 
 .title {
-  color: #193c2b;
+  color: #fff;
   font-size: 58rpx;
   font-weight: 800;
   line-height: 1.32;
@@ -182,12 +216,12 @@ const wechatLogin = async () => {
 }
 
 .accent {
-  color: #1b9557;
+  color: #f8dfa0;
 }
 
 .subtitle {
   max-width: 540rpx;
-  color: #80978a;
+  color: rgb(232 250 239 / 68%);
   font-size: 24rpx;
   line-height: 1.75;
 }

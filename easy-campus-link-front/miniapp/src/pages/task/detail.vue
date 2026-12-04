@@ -3,6 +3,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { ref } from 'vue'
 import { messageApi, taskApi, type Application, type Task } from '@/api'
 import { useAuthStore } from '@/stores/auth'
+import { taskCover } from '@/utils/task-cover'
 
 const auth = useAuthStore()
 const task = ref<Task | null>(null)
@@ -83,6 +84,10 @@ const contact = async () => {
 <template>
   <view class="page" v-if="task">
     <view class="detail-hero">
+      <view class="hero-cover">
+        <image :src="images[0]?.url || taskCover(task)" mode="aspectFill" class="hero-cover-image" />
+        <view class="hero-cover-shade" />
+      </view>
       <view class="top">
         <text :class="['type', task.taskType === 'NEED' ? 'type-need' : 'type-offer']">
           {{ task.taskType === 'NEED' ? '🌱 Ta需要' : '🌻 Ta能帮' }}
@@ -197,14 +202,33 @@ const contact = async () => {
 .detail-hero {
   position: relative;
   margin-bottom: 22rpx;
-  padding: 34rpx 30rpx 28rpx;
+  padding: 270rpx 30rpx 28rpx;
   border-radius: 34rpx;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 100% 0%, rgb(248 223 155 / 30%), transparent 38%),
-    linear-gradient(160deg, #ffffff, #fbfdf8);
+  background: #ffffff;
   border: 1rpx solid #e5f0e6;
   box-shadow: 0 18rpx 46rpx rgb(45 82 58 / 7%);
+}
+
+.hero-cover,
+.hero-cover-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 300rpx;
+  width: 100%;
+}
+
+.hero-cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.hero-cover-shade {
+  background: linear-gradient(180deg, rgb(18 75 52 / 18%) 0%, rgb(255 255 255 / 0%) 46%, #ffffff 100%);
 }
 
 .detail-hero::after {
@@ -223,6 +247,7 @@ const contact = async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: 6rpx;
 }
 
 .type {
@@ -230,6 +255,7 @@ const contact = async () => {
   border-radius: 999rpx;
   font-size: 20rpx;
   font-weight: 600;
+  box-shadow: 0 6rpx 16rpx rgb(30 80 52 / 12%);
 }
 
 .type-need {
@@ -248,6 +274,7 @@ const contact = async () => {
   background: #fff9e7;
   color: #b38a24;
   font-size: 19rpx;
+  box-shadow: 0 6rpx 16rpx rgb(30 80 52 / 8%);
 }
 
 .title {

@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path'
 const chrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const shots = resolve(root, '..', '..', 'docs', 'screenshots')
+const base = process.env.ADMIN_BASE || 'http://localhost:5173'
 
 await mkdir(shots, { recursive: true })
 
@@ -17,7 +18,7 @@ const shot = async (name) => {
 }
 
 try {
-  await page.goto('http://localhost:5173', { waitUntil: 'networkidle' })
+  await page.goto(base, { waitUntil: 'networkidle' })
   await page.locator('input').nth(2).waitFor({ timeout: 10000 })
   await page.locator('.captcha-row img').waitFor({ timeout: 10000 })
   await page.waitForTimeout(400)

@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { adminApi } from '@/api'
+import campusLogin from '@/assets/admin-login-campus.jpg'
 
 const router = useRouter()
 const loading = ref(false)
@@ -43,6 +44,8 @@ onMounted(loadCaptcha)
     <div class="ambient ambient-two" />
     <div class="login-shell">
       <section class="story">
+        <img class="story-photo" :src="campusLogin" alt="校园里同学们互相帮助的场景">
+        <span class="story-shade" />
         <div class="brand">
           <span class="brand-mark">校</span>
           <span>Easy Campus Link</span>
@@ -162,16 +165,39 @@ onMounted(loadCaptcha)
   padding: 48px;
   border-radius: 32px;
   color: #f3fff7;
-  background:
-    radial-gradient(circle at 88% 10%, rgb(247 215 116 / 36%), transparent 34%),
-    linear-gradient(155deg, #217a4d 0%, #165d40 60%, #103f31 100%);
+  background: #165d40;
   box-shadow: 0 30px 80px rgb(24 68 45 / 24%);
   overflow: hidden;
+}
+
+.story-photo,
+.story-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.story-photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+.story-shade {
+  background:
+    radial-gradient(circle at 88% 10%, rgb(247 215 116 / 20%), transparent 34%),
+    linear-gradient(120deg, rgb(12 76 50 / 95%) 0%, rgb(17 91 60 / 88%) 48%, rgb(24 108 70 / 50%) 100%);
+}
+
+.story > *:not(.story-photo):not(.story-shade) {
+  position: relative;
+  z-index: 1;
 }
 
 .story::after {
   content: "";
   position: absolute;
+  z-index: 1;
   width: 360px;
   height: 360px;
   right: -120px;
@@ -189,6 +215,8 @@ onMounted(loadCaptcha)
   gap: 11px;
   font-size: 14px;
   font-weight: 600;
+  position: relative;
+  z-index: 2;
 }
 
 .brand-mark {

@@ -2,6 +2,7 @@
 import { onShow } from '@dcloudio/uni-app'
 import { ref } from 'vue'
 import { metaApi, taskApi, type Task } from '@/api'
+import { taskCover } from '@/utils/task-cover'
 
 const announcements = ref<any[]>([])
 const tasks = ref<Task[]>([])
@@ -24,6 +25,8 @@ const goDetail = (id: number) => uni.navigateTo({ url: `/pages/task/detail?id=${
 <template>
   <view class="page home">
     <view class="hero">
+      <image class="hero-photo" src="/static/campus-hero.jpg" mode="aspectFill" />
+      <view class="hero-shade" />
       <view class="hero-glow" />
       <view class="hero-top">
         <view>
@@ -69,14 +72,19 @@ const goDetail = (id: number) => uni.navigateTo({ url: `/pages/task/detail?id=${
       <text class="more" @click="uni.switchTab({ url: '/pages/task/list' })">去大厅逛逛 →</text>
     </view>
     <view v-for="task in tasks" :key="task.id" class="card task" @click="goDetail(task.id)">
-      <view class="task-top">
-        <text :class="['type', task.taskType === 'NEED' ? 'need-type' : 'offer-type']">
-          {{ task.taskType === 'NEED' ? '🌱 Ta需要' : '🌻 Ta能帮' }}
-        </text>
-        <text class="reward" v-if="task.rewardPoints">+{{ task.rewardPoints }} 积分</text>
+      <view class="task-body">
+        <view class="task-copy">
+          <view class="task-top">
+            <text :class="['type', task.taskType === 'NEED' ? 'need-type' : 'offer-type']">
+              {{ task.taskType === 'NEED' ? '🌱 Ta需要' : '🌻 Ta能帮' }}
+            </text>
+            <text class="reward" v-if="task.rewardPoints">+{{ task.rewardPoints }} 积分</text>
+          </view>
+          <text class="task-title">{{ task.title }}</text>
+          <text class="task-content">{{ task.content }}</text>
+        </view>
+        <image class="task-cover" :src="taskCover(task)" mode="aspectFill" />
       </view>
-      <text class="task-title">{{ task.title }}</text>
-      <text class="task-content">{{ task.content }}</text>
       <view class="task-meta">
         <view class="meta-left">
           <text class="status-dot" />
@@ -118,10 +126,27 @@ const goDetail = (id: number) => uni.navigateTo({ url: `/pages/task/detail?id=${
   border-radius: 38rpx;
   overflow: hidden;
   color: #f2fff6;
-  background:
-    radial-gradient(circle at 92% 6%, rgb(248 223 155 / 34%), transparent 32%),
-    linear-gradient(150deg, #27985e 0%, #187c4d 55%, #126244 100%);
+  background: #126244;
   box-shadow: 0 24rpx 54rpx rgb(24 112 68 / 22%);
+}
+
+.hero-photo,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo {
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.hero-shade {
+  background:
+    radial-gradient(circle at 92% 6%, rgb(248 223 155 / 20%), transparent 32%),
+    linear-gradient(120deg, rgb(14 91 59 / 94%) 0%, rgb(18 98 68 / 88%) 52%, rgb(20 104 66 / 48%) 100%);
 }
 
 .hero-glow {
@@ -320,6 +345,27 @@ const goDetail = (id: number) => uni.navigateTo({ url: `/pages/task/detail?id=${
   align-items: center;
 }
 
+.task-body {
+  display: flex;
+  gap: 18rpx;
+  align-items: flex-start;
+}
+
+.task-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-cover {
+  width: 150rpx;
+  height: 150rpx;
+  flex: none;
+  border-radius: 18rpx;
+  background: #f2f8f3;
+}
+
 .type {
   padding: 6rpx 16rpx;
   border-radius: 999rpx;
@@ -345,17 +391,22 @@ const goDetail = (id: number) => uni.navigateTo({ url: `/pages/task/detail?id=${
 
 .task-title {
   display: block;
-  margin: 18rpx 0 8rpx;
+  margin: 14rpx 0 6rpx;
   color: #244437;
-  font-size: 31rpx;
+  font-size: 29rpx;
   font-weight: 800;
+  line-height: 1.45;
 }
 
 .task-content {
   display: block;
   color: #7c9084;
-  font-size: 23rpx;
+  font-size: 21rpx;
   line-height: 1.65;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .task-meta {

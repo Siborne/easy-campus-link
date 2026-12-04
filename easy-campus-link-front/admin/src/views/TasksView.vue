@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { adminApi, type Task } from '@/api'
+import { taskCover } from '@/assets/task-cover'
 
 const loading = ref(false)
 const rows = ref<Task[]>([])
@@ -57,6 +58,11 @@ onMounted(load)
     </div>
     <el-table v-loading="loading" :data="rows" class="card">
       <el-table-column prop="id" label="ID" width="80" />
+      <el-table-column label="封面" width="82">
+        <template #default="{ row }">
+          <img class="task-thumb" :src="taskCover(row)" :alt="row.title">
+        </template>
+      </el-table-column>
       <el-table-column prop="title" label="标题" />
       <el-table-column prop="taskType" label="类型" width="110">
         <template #default="{ row }">
@@ -103,6 +109,15 @@ onMounted(load)
 <style scoped>
 .pager {
   margin-top: 16px;
+}
+
+.task-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f2f8f3;
+  display: block;
 }
 </style>
 

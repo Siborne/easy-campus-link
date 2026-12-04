@@ -2,6 +2,7 @@
 import { onShow } from '@dcloudio/uni-app'
 import { reactive, ref } from 'vue'
 import { taskApi, type Task } from '@/api'
+import { taskCover } from '@/utils/task-cover'
 
 const tab = ref<'NEED' | 'OFFER'>('NEED')
 const tasks = ref<Task[]>([])
@@ -64,14 +65,19 @@ onShow(() => load(true))
       <button size="mini" class="search-btn" @click="load(true)">搜索</button>
     </view>
     <view v-for="task in tasks" :key="task.id" class="card task" @click="uni.navigateTo({ url: `/pages/task/detail?id=${task.id}` })">
-      <view class="task-top">
-        <text :class="['type', task.taskType === 'NEED' ? 'type-need' : 'type-offer']">
-          {{ task.taskType === 'NEED' ? '🌱 Ta需要' : '🌻 Ta能帮' }}
-        </text>
-        <text class="reward" v-if="task.rewardPoints">+{{ task.rewardPoints }} 积分</text>
+      <view class="task-body">
+        <view class="task-copy">
+          <view class="task-top">
+            <text :class="['type', task.taskType === 'NEED' ? 'type-need' : 'type-offer']">
+              {{ task.taskType === 'NEED' ? '🌱 Ta需要' : '🌻 Ta能帮' }}
+            </text>
+            <text class="reward" v-if="task.rewardPoints">+{{ task.rewardPoints }} 积分</text>
+          </view>
+          <text class="title">{{ task.title }}</text>
+          <text class="content">{{ task.content }}</text>
+        </view>
+        <image class="task-cover" :src="taskCover(task)" mode="aspectFill" />
       </view>
-      <text class="title">{{ task.title }}</text>
-      <text class="content">{{ task.content }}</text>
       <view class="meta">
         <text class="meta-time">截止 {{ task.expiresAt }}</text>
         <text class="meta-more">查看详情 ›</text>
@@ -201,6 +207,27 @@ onShow(() => load(true))
   align-items: center;
 }
 
+.task-body {
+  display: flex;
+  gap: 18rpx;
+  align-items: flex-start;
+}
+
+.task-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-cover {
+  width: 160rpx;
+  height: 160rpx;
+  flex: none;
+  border-radius: 20rpx;
+  background: #f2f8f3;
+}
+
 .type {
   padding: 5rpx 14rpx;
   border-radius: 999rpx;
@@ -226,17 +253,22 @@ onShow(() => load(true))
 
 .title {
   display: block;
-  margin: 18rpx 0 8rpx;
+  margin: 14rpx 0 7rpx;
   color: #244437;
-  font-size: 30rpx;
+  font-size: 28rpx;
   font-weight: 800;
+  line-height: 1.45;
 }
 
 .content {
   display: block;
   color: #7d9185;
-  font-size: 23rpx;
+  font-size: 21rpx;
   line-height: 1.65;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .meta {
