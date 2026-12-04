@@ -24,15 +24,26 @@ Easy Campus Link 把校园里的需求与能力放进同一个大厅：同学可
 
 **[打开在线产品介绍页 →](https://siborne.top/easy-campus-link/)** ｜ [查看技术架构](#技术架构) ｜ [快速启动](#快速启动)
 
-## 产品概览
+## 产品定位
 
-| 校园大厅 | 任务流程 | 运营后台 |
-|---|---|---|
-| 同校任务浏览、搜索、分类与图片展示 | 申请 → 匹配 → 开始 → 提交 → 确认 → 评价 | 看板、审核、举报、配置与权限管理 |
+| 维度 | 说明 |
+|---|---|
+| 面向用户 | 同校学生、校园大使、平台运营人员 |
+| 核心场景 | 取快递、借教材、技能互助、临时搭把手等校园日常协作 |
+| 内容组织 | `Ta需要` 发布具体需求，`Ta能帮` 展示可提供的帮助 |
+| 平台边界 | 不接线上支付，悬赏积分只做站内激励，实际费用线下结算 |
+| 信任机制 | 学生认证、申请列表认证标识、双向评价、完整积分账本 |
+| 运营目标 | 用低门槛互助连接同校同学，用认证与治理维持可信的校园环境 |
 
-| 积分与榜单 | 学生认证 | 消息通知 |
+## 三端分工
+
+| 端 | 面向对象 | 主要职责 |
 |---|---|---|
-| 冻结、转移、积分账本、多维度排行榜 | 学号与凭证审核，认证身份优先展示 | 私信、WebSocket 实时推送、站内通知 |
+| 微信小程序 | 学生 | 浏览大厅、发布任务、申请匹配、私信沟通、学生认证、评价与榜单 |
+| 管理端 | 校园大使 / 平台运营 | 数据看板、内容审核、举报处理、学校与权限管理、业务配置、审计留痕 |
+| 后端服务 | 平台基础设施 | 鉴权、任务状态机、积分账本、通知投递、文件存储、定时任务与水平扩展 |
+
+小程序端负责“让互助发生”，管理端负责“让社区可信”，后端负责“让规则一致且可扩展”。三端共享同一套任务状态与积分规则，避免流程分叉。
 
 ## 界面预览
 
@@ -94,15 +105,15 @@ OPEN → MATCHED → IN_PROGRESS → SUBMITTED → COMPLETED
 
 ## 技术架构
 
-```text
-微信小程序 ─┐
-            ├─> Spring Cloud Gateway :8088 ─> Server 实例 1
-管理端 ─────┘                               └─> Server 实例 2
-                                                     │
-                              MySQL 8 / Redis 7 / SeaweedFS(S3)
-```
+### 总架构
 
-采用模块化单体 + 独立网关。业务代码保留清晰边界，但首版不拆成微服务，方便本地开发与联调。
+![Easy Campus Link 总技术架构](docs/architecture/overall.svg)
+
+采用模块化单体 + 独立网关。客户端统一通过 Spring Cloud Gateway 访问 `/api/**` 与 `/ws/**`，Server 不保存登录会话，可部署多个实例；验证码、分布式锁与 WebSocket 广播状态由 Redis 共享，图片进入 S3 兼容对象存储。
+
+### 后端架构
+
+![Easy Campus Link 后端技术架构](docs/architecture/backend.svg)
 
 | 模块 | 职责 |
 |---|---|
@@ -112,6 +123,18 @@ OPEN → MATCHED → IN_PROGRESS → SUBMITTED → COMPLETED
 | `easy-campus-link-storage` | S3 / MinIO / SeaweedFS 对象存储抽象 |
 | `easy-campus-link-server` | HTTP / WebSocket 入口、Flyway、定时任务、集成测试 |
 | `easy-campus-link-gateway` | Spring Cloud Gateway 统一入口与 WebSocket 转发 |
+
+### 管理端架构
+
+![Easy Campus Link 管理端技术架构](docs/architecture/admin.svg)
+
+管理端使用 Vue 3 + TypeScript + Element Plus，Pinia 管理登录态，Vue Router 负责角色菜单与路由守卫，Axios 统一注入 JWT。运营看板通过 ECharts 展示近 7 天发布趋势、任务状态分布、完成率和任务类型分布，数据来自真实管理 API。
+
+### 小程序端架构
+
+![Easy Campus Link 小程序端技术架构](docs/architecture/miniapp.svg)
+
+小程序端使用 uni-app + Vue 3 + TypeScript，同一套代码构建微信小程序与 H5 调试端。请求层统一处理 JWT、错误提示与文件上传；私信通过 WebSocket 接收实时推送，学生认证支持可选凭证图片上传。
 
 ### 目录结构
 
@@ -139,7 +162,7 @@ easy-campus-link/
 
 https://siborne.top/easy-campus-link/
 
-工作流位于 `.github/workflows/pages.yml`，只发布 `landing/` 和 `docs/screenshots/`，不会暴露后端配置或源码构建产物。
+工作流位于 `.github/workflows/pages.yml`，只发布 `landing/`、`docs/screenshots/` 和 `docs/architecture/`，不会暴露后端配置或源码构建产物。
 
 ## 快速启动
 
