@@ -43,12 +43,13 @@ public class CaptchaService {
         if (key == null || input == null) {
             return false;
         }
-        if (devCode != null && !devCode.isBlank()) {
-            return devCode.equalsIgnoreCase(input.trim());
-        }
+        String normalizedInput = input.trim();
+        boolean devCodeMatched = devCode != null
+                && !devCode.isBlank()
+                && devCode.equalsIgnoreCase(normalizedInput);
         String expected = redis.opsForValue().get("captcha:" + key);
         redis.delete("captcha:" + key);
-        return expected != null && expected.equalsIgnoreCase(input.trim());
+        return devCodeMatched || (expected != null && expected.equalsIgnoreCase(normalizedInput));
     }
 
     private String render(String code) {
