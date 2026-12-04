@@ -7,6 +7,7 @@ on:
     paths:
       - 'landing/**'
       - 'docs/screenshots/**'
+      - 'docs/illustrations/**'
       - 'docs/architecture/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -36,9 +37,12 @@ jobs:
           cp -R landing/. _site/
           mkdir -p _site/screenshots
           cp docs/screenshots/*.png _site/screenshots/
+          mkdir -p _site/illustrations
+          cp docs/illustrations/*.jpg _site/illustrations/
           mkdir -p _site/architecture
           cp docs/architecture/*.svg _site/architecture/
           sed -i 's#../docs/screenshots/#./screenshots/#g' _site/index.html
+          sed -i 's#../docs/illustrations/#./illustrations/#g' _site/index.html
           sed -i 's#../docs/architecture/#./architecture/#g' _site/index.html
           touch _site/.nojekyll
 
