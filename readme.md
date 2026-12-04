@@ -6,8 +6,6 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 
 界面采用清新绿与暖黄的渐变主题，管理端和小程序端保持一致的轻盈校园感。
 
-![同校同学在校园里交接快递](docs/illustrations/hero-campus-crop.jpg)
-
 [![Easy Campus Link Landing](docs/screenshots/landing-home.png)](https://siborne.top/easy-campus-link/)
 
 > 想看完整的产品介绍、互助流程和界面展示？访问 **[Easy Campus Link 在线介绍页 →](https://siborne.top/easy-campus-link/)**
@@ -23,8 +21,6 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 Easy Campus Link 把校园里的需求与能力放进同一个大厅：同学可以发布「Ta需要」，也可以发布「Ta能帮」。平台负责匹配、沟通、积分与评价，不介入线上支付，让线下互助更简单、更有信任感。
 
 项目由三部分组成：面向同学的 **微信小程序**、面向校园大使和平台运营的 **管理端**，以及提供鉴权、任务、积分和消息能力的 **Java 后端**。当前已覆盖完整任务生命周期、学生认证、积分账本、排行榜、私信通知与学校级权限隔离。
-
-![校园中的取快递、交换教材与学习互助场景](docs/illustrations/campus-flow-crop.jpg)
 
 **[打开在线产品介绍页 →](https://siborne.top/easy-campus-link/)** ｜ [查看技术架构](#技术架构) ｜ [快速启动](#快速启动)
 
@@ -52,8 +48,6 @@ Easy Campus Link 把校园里的需求与能力放进同一个大厅：同学可
 ## 界面预览
 
 ### 管理端
-
-![校园运营人员查看数据看板](docs/illustrations/admin-work-crop.jpg)
 
 | 登录与看板 | 社区运营 | 审核与治理 |
 |---|---|---|
