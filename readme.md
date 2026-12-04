@@ -11,7 +11,7 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 [![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![uni-app](https://img.shields.io/badge/uni--app-3-2b9939)](https://uniapp.dcloud.net.cn/)
 [![License](https://img.shields.io/badge/License-MIT-2aa866)](./LICENSE)
-[![Landing](https://img.shields.io/badge/Landing-GitHub_Pages-f2c455)](https://siborne.github.io/easy-campus-link/)
+[![Landing](https://img.shields.io/badge/Landing-Online-f2c455)](https://siborne.top/easy-campus-link/)
 
 ## 产品概览
 
@@ -27,7 +27,7 @@ Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需�
 
 | Landing 页 |
 |---|
-| ![Landing 页](docs/screenshots/landing-home.png)<br>在线预览：https://siborne.github.io/easy-campus-link/ |
+| ![Landing 页](docs/screenshots/landing-home.png)<br>在线预览：https://siborne.top/easy-campus-link/ |
 
 ### 管理端
 
@@ -130,7 +130,7 @@ easy-campus-link/
 
 `landing/index.html` 是独立静态页面，无需构建。推送到 `main` 后由 GitHub Actions 自动发布到 GitHub Pages：
 
-https://siborne.github.io/easy-campus-link/
+https://siborne.top/easy-campus-link/
 
 工作流位于 `.github/workflows/pages.yml`，只发布 `landing/` 和 `docs/screenshots/`，不会暴露后端配置或源码构建产物。
 
