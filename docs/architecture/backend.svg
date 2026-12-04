@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="backendTitle backendDesc">
+  <title id="backendTitle">Easy Campus Link 后端技术架构</title>
+  <desc id="backendDesc">Spring Boot Server 接入 REST 与 WebSocket，调用 core 中的任务、积分、认证与协作能力，并依赖 common、security、storage 模块以及 MySQL、Redis、SeaweedFS 和 SMTP。</desc>
+  <defs>
+    <linearGradient id="backendBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbf5"/>
+      <stop offset="0.6" stop-color="#f4faf5"/>
+      <stop offset="1" stop-color="#fffdf3"/>
+    </linearGradient>
+    <linearGradient id="backendGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#238254"/>
+      <stop offset="1" stop-color="#14553d"/>
+    </linearGradient>
+    <linearGradient id="backendYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe7a1"/>
+      <stop offset="1" stop-color="#f2c455"/>
+    </linearGradient>
+    <filter id="backendShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#1c4830" flood-opacity="0.075"/>
+    </filter>
+    <filter id="backendSoft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1c4830" flood-opacity="0.06"/>
+    </filter>
+    <marker id="backendArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8ab99c"/>
+    </marker>
+    <style>
+      .eyebrow { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; fill: #2aa866; }
+      .title { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.8px; fill: #18332a; }
+      .subtitle { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12.5px; fill: #6f8579; }
+      .label { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 1.4px; fill: #8a9e92; }
+      .card-title { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 14px; font-weight: 700; fill: #18332a; }
+      .card-sub { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; fill: #7d9286; }
+      .chip { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9px; font-weight: 600; fill: #2b6b4c; }
+      .chip-strong { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 11px; font-weight: 700; fill: #14553d; }
+      .white-title { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 15px; font-weight: 700; fill: #f4fff8; }
+      .white-sub { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; fill: #d8f3e2; }
+      .note { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; fill: #6f8579; }
+      .tiny { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 8.5px; fill: #93a69b; }
+      .module { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 10px; font-weight: 700; fill: #2b6b4c; letter-spacing: 0.2px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="880" fill="url(#backendBg)"/>
+  <circle cx="1100" cy="90" r="180" fill="#dff4e4" opacity="0.42"/>
+  <circle cx="80" cy="810" r="190" fill="#fbe7a1" opacity="0.15"/>
+
+  <text x="64" y="55" class="eyebrow">EASY CAMPUS LINK · BACKEND</text>
+  <text x="64" y="94" class="title">后端技术架构</text>
+  <text x="64" y="120" class="subtitle">Maven 多模块 · 模块化单体 · REST 与 WebSocket 共用一套领域能力。</text>
+
+  <g filter="url(#backendSoft)">
+    <rect x="882" y="54" width="254" height="46" rx="15" fill="#ffffff" stroke="#dfece2"/>
+    <text x="906" y="73" class="chip-strong">Java 21 · Spring Boot 3.4</text>
+    <text x="906" y="89" class="tiny">MyBatis-Plus + XML</text>
+  </g>
+
+  <text x="64" y="158" class="label">ENTRY · SERVER MODULE</text>
+  <g filter="url(#backendShadow)">
+    <rect x="60" y="174" width="1080" height="168" rx="24" fill="#ffffff" stroke="#dfece2"/>
+    <text x="86" y="203" class="card-title">easy-campus-link-server</text>
+    <text x="86" y="221" class="card-sub">启动类 · Controller · WebSocket · 配置 · 定时任务 · Flyway</text>
+
+    <rect x="84" y="238" width="310" height="82" rx="14" fill="#f5faf4" stroke="#e0eee4"/>
+    <text x="102" y="262" class="chip-strong">REST API</text>
+    <text x="102" y="281" class="card-sub">/api/v1/app/** · /api/v1/admin/**</text>
+    <text x="102" y="299" class="tiny">鉴权、校验、统一异常与响应</text>
+
+    <rect x="414" y="238" width="310" height="82" rx="14" fill="#f5faf4" stroke="#e0eee4"/>
+    <text x="432" y="262" class="chip-strong">WebSocket</text>
+    <text x="432" y="281" class="card-sub">/ws/chat · JWT 握手</text>
+    <text x="432" y="299" class="tiny">本机会话 + Redis Pub/Sub 广播</text>
+
+    <rect x="744" y="238" width="372" height="82" rx="14" fill="#fff9e7" stroke="#f2e2b1"/>
+    <text x="762" y="262" class="chip-strong">后台任务与迁移</text>
+    <text x="762" y="281" class="card-sub">TaskLifecycleScheduler · OutboxWorker</text>
+    <text x="762" y="299" class="tiny">Redis 分布式锁 · Flyway 版本化建表</text>
+  </g>
+
+  <path d="M600 342 V370" fill="none" stroke="#9fcbb0" stroke-width="2" marker-end="url(#backendArrow)"/>
+  <text x="616" y="362" class="tiny">调用领域用例</text>
+
+  <text x="64" y="392" class="label">DOMAIN · CORE MODULE</text>
+  <g filter="url(#backendShadow)">
+    <rect x="60" y="408" width="724" height="256" rx="24" fill="url(#backendGreen)"/>
+    <text x="86" y="439" class="white-title">easy-campus-link-core</text>
+    <text x="86" y="457" class="white-sub">领域实体 · Mapper · 业务服务 · 状态机 · 事务边界</text>
+
+    <rect x="84" y="474" width="322" height="80" rx="14" fill="#ffffff" opacity="0.095"/>
+    <text x="102" y="497" class="white-title" style="font-size:12px">任务与状态机</text>
+    <text x="102" y="516" class="white-sub">TaskService · TaskStateMachine</text>
+    <text x="102" y="533" class="white-sub">发布 / 申请 / 匹配 / 提交 / 确认</text>
+
+    <rect x="422" y="474" width="338" height="80" rx="14" fill="#ffffff" opacity="0.095"/>
+    <text x="440" y="497" class="white-title" style="font-size:12px">积分账本</text>
+    <text x="440" y="516" class="white-sub">PointsService · points_ledger</text>
+    <text x="440" y="533" class="white-sub">冻结 / 解冻 / 转移 / 对账</text>
+
+    <rect x="84" y="566" width="322" height="80" rx="14" fill="#ffffff" opacity="0.095"/>
+    <text x="102" y="589" class="white-title" style="font-size:12px">用户与信任</text>
+    <text x="102" y="608" class="white-sub">AuthService · CertificationService</text>
+    <text x="102" y="625" class="white-sub">学校 / 角色 / 认证审核</text>
+
+    <rect x="422" y="566" width="338" height="80" rx="14" fill="#ffffff" opacity="0.095"/>
+    <text x="440" y="589" class="white-title" style="font-size:12px">协作与运营</text>
+    <text x="440" y="608" class="white-sub">Message · Review · Report · Ranking</text>
+    <text x="440" y="625" class="white-sub">私信 / 评价 / 举报 / 审计</text>
+  </g>
+
+  <text x="812" y="392" class="label">SHARED MODULES</text>
+  <g filter="url(#backendSoft)">
+    <rect x="808" y="408" width="332" height="256" rx="24" fill="#ffffff" stroke="#dfece2"/>
+    <rect x="830" y="432" width="288" height="62" rx="13" fill="#f5faf4" stroke="#e0eee4"/>
+    <text x="846" y="454" class="module">easy-campus-link-common</text>
+    <text x="846" y="472" class="card-sub">统一响应 · 异常码 · 分页 · 通用工具</text>
+
+    <rect x="830" y="504" width="288" height="62" rx="13" fill="#fff9e7" stroke="#f2e2b1"/>
+    <text x="846" y="526" class="module">easy-campus-link-security</text>
+    <text x="846" y="544" class="card-sub">Spring Security · JWT · 验证码 · 上下文</text>
+
+    <rect x="830" y="576" width="288" height="62" rx="13" fill="#f5faf4" stroke="#e0eee4"/>
+    <text x="846" y="598" class="module">easy-campus-link-storage</text>
+    <text x="846" y="616" class="card-sub">MinIO SDK · S3 兼容对象存储抽象</text>
+  </g>
+
+  <path d="M784 496 H808" fill="none" stroke="#9fcbb0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#backendArrow)"/>
+  <path d="M784 608 H808" fill="none" stroke="#9fcbb0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#backendArrow)"/>
+
+  <g filter="url(#backendSoft)">
+    <rect x="60" y="692" width="1080" height="38" rx="12" fill="#ffffff" stroke="#e2eee5"/>
+    <text x="82" y="716" class="note">依赖方向：server → core / security / storage；security → core；core / security / storage → common。</text>
+  </g>
+
+  <text x="64" y="766" class="label">DATA PLANE</text>
+  <path d="M422 664 V678 H600 V704" fill="none" stroke="#9fcbb0" stroke-width="2"/>
+  <path d="M180 746 V722 H600" fill="none" stroke="#9fcbb0" stroke-width="2"/>
+  <path d="M1020 746 V722 H600" fill="none" stroke="#9fcbb0" stroke-width="2"/>
+
+  <g filter="url(#backendSoft)">
+    <rect x="60" y="748" width="240" height="88" rx="17" fill="#ffffff" stroke="#dfece2"/>
+    <text x="80" y="776" class="chip-strong">MySQL 8</text>
+    <text x="80" y="795" class="card-sub">业务数据 · 软删除 · 唯一约束</text>
+    <text x="80" y="812" class="tiny">Flyway 管理 schema 与 mock</text>
+  </g>
+  <g filter="url(#backendSoft)">
+    <rect x="320" y="748" width="240" height="88" rx="17" fill="#ffffff" stroke="#dfece2"/>
+    <text x="340" y="776" class="chip-strong">Redis 7</text>
+    <text x="340" y="795" class="card-sub">验证码 · 分布式锁 · Pub/Sub</text>
+    <text x="340" y="812" class="tiny">支撑多 Server 实例协同</text>
+  </g>
+  <g filter="url(#backendSoft)">
+    <rect x="580" y="748" width="240" height="88" rx="17" fill="#ffffff" stroke="#dfece2"/>
+    <text x="600" y="776" class="chip-strong">SeaweedFS S3</text>
+    <text x="600" y="795" class="card-sub">任务图片 · 认证凭证</text>
+    <text x="600" y="812" class="tiny">S3 兼容 · 可替换为其他对象存储</text>
+  </g>
+  <g filter="url(#backendSoft)">
+    <rect x="840" y="748" width="300" height="88" rx="17" fill="#ffffff" stroke="#dfece2"/>
+    <text x="860" y="776" class="chip-strong">SMTP · notification_outbox</text>
+    <text x="860" y="795" class="card-sub">邮件通知已接入 · 短信通道预留</text>
+    <text x="860" y="812" class="tiny">失败重试与发送状态可追踪</text>
+  </g>
+</svg>

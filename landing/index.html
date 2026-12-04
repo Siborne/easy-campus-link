@@ -26,7 +26,7 @@
       <a href="#features">功能</a>
       <a href="#flow">流程</a>
       <a href="#preview">界面</a>
-      <a href="#tech">技术</a>
+      <a href="#tech">架构</a>
     </nav>
     <a class="nav-cta" href="https://github.com/Siborne/easy-campus-link" target="_blank" rel="noreferrer">
       <span>查看源码</span>
@@ -252,20 +252,57 @@
           <span>MySQL 8</span><span>Redis 7</span><span>SeaweedFS</span>
         </div>
       </div>
-      <div class="tech-card">
-        <div class="tech-card-head">
-          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          <small>architecture.txt</small>
+      <figure class="tech-figure">
+        <img src="../docs/architecture/overall.svg" alt="Easy Campus Link 总技术架构">
+        <figcaption>总架构 · 客户端统一走网关，Server 无状态水平扩展</figcaption>
+      </figure>
+    </section>
+
+    <section class="section architecture-section" id="architecture">
+      <div class="section-head section-head-row">
+        <div>
+          <span class="kicker">THREE LAYERS, ONE SYSTEM</span>
+          <h2>每个端，都有清晰的<br>技术边界。</h2>
         </div>
-        <pre><code>微信小程序 ─┐
-            ├─→ Gateway :8088 ─→ Server × N
-管理端 ─────┘                      │
-                     MySQL · Redis · SeaweedFS</code></pre>
-        <div class="tech-card-foot">
-          <span>无状态 JWT</span>
-          <span>Redis Pub/Sub</span>
-          <span>分布式锁</span>
-        </div>
+        <p>同一套业务规则，三种不同的交付形态。下面分别说明后端、管理端和小程序端的模块与调用链。</p>
+      </div>
+      <div class="architecture-tabs" role="tablist" aria-label="技术架构切换">
+        <button class="architecture-tab active" data-target="backend" role="tab" aria-selected="true">后端</button>
+        <button class="architecture-tab" data-target="admin" role="tab" aria-selected="false">管理端</button>
+        <button class="architecture-tab" data-target="miniapp" role="tab" aria-selected="false">小程序端</button>
+      </div>
+      <div class="architecture-panel active" id="architecture-backend">
+        <figure class="architecture-feature">
+          <a href="../docs/architecture/backend.svg" target="_blank" rel="noreferrer">
+            <img src="../docs/architecture/backend.svg" alt="后端技术架构">
+          </a>
+          <figcaption>
+            <strong>后端架构</strong>
+            <span>Maven 多模块 · 任务状态机 · 积分账本 · 通知 Outbox</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="architecture-panel" id="architecture-admin">
+        <figure class="architecture-feature">
+          <a href="../docs/architecture/admin.svg" target="_blank" rel="noreferrer">
+            <img src="../docs/architecture/admin.svg" alt="管理端技术架构">
+          </a>
+          <figcaption>
+            <strong>管理端架构</strong>
+            <span>Vue 3 · Element Plus · ECharts · 角色菜单</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="architecture-panel" id="architecture-miniapp">
+        <figure class="architecture-feature">
+          <a href="../docs/architecture/miniapp.svg" target="_blank" rel="noreferrer">
+            <img src="../docs/architecture/miniapp.svg" alt="小程序端技术架构">
+          </a>
+          <figcaption>
+            <strong>小程序端架构</strong>
+            <span>uni-app · 微信小程序 / H5 · WebSocket 私信</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 

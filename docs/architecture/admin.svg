@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="adminTitle adminDesc">
+  <title id="adminTitle">Easy Campus Link 管理端技术架构</title>
+  <desc id="adminDesc">Vue 3 管理端使用 Element Plus、Pinia、Vue Router、Axios 与 ECharts，通过网关访问管理 API，支持验证码登录、角色菜单和运营看板。</desc>
+  <defs>
+    <linearGradient id="adminBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbf5"/>
+      <stop offset="0.58" stop-color="#f4faf5"/>
+      <stop offset="1" stop-color="#fffdf3"/>
+    </linearGradient>
+    <linearGradient id="adminGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#238254"/>
+      <stop offset="1" stop-color="#14553d"/>
+    </linearGradient>
+    <linearGradient id="adminYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe7a1"/>
+      <stop offset="1" stop-color="#f2c455"/>
+    </linearGradient>
+    <filter id="adminShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1c4830" flood-opacity="0.075"/>
+    </filter>
+    <filter id="adminSoft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1c4830" flood-opacity="0.06"/>
+    </filter>
+    <marker id="adminArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8ab99c"/>
+    </marker>
+    <style>
+      .eyebrow { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; fill: #2aa866; }
+      .title { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.8px; fill: #18332a; }
+      .subtitle { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12.5px; fill: #6f8579; }
+      .label { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 1.4px; fill: #8a9e92; }
+      .card-title { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 14px; font-weight: 700; fill: #18332a; }
+      .card-sub { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; fill: #7d9286; }
+      .chip { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9px; font-weight: 600; fill: #2b6b4c; }
+      .chip-strong { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 11px; font-weight: 700; fill: #14553d; }
+      .white-title { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 15px; font-weight: 700; fill: #f4fff8; }
+      .white-sub { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; fill: #d8f3e2; }
+      .note { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 9.5px; fill: #6f8579; }
+      .tiny { font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 8.5px; fill: #93a69b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#adminBg)"/>
+  <circle cx="1080" cy="80" r="180" fill="#dff4e4" opacity="0.42"/>
+  <circle cx="80" cy="760" r="180" fill="#fbe7a1" opacity="0.16"/>
+
+  <text x="64" y="55" class="eyebrow">EASY CAMPUS LINK · ADMIN CONSOLE</text>
+  <text x="64" y="94" class="title">管理端技术架构</text>
+  <text x="64" y="120" class="subtitle">Vue 3 单页应用，面向校园大使与平台运营，聚焦审核、治理、配置和指标。</text>
+
+  <g filter="url(#adminSoft)">
+    <rect x="882" y="54" width="254" height="46" rx="15" fill="#ffffff" stroke="#dfece2"/>
+    <text x="906" y="73" class="chip-strong">Vue 3 · TypeScript · Vite</text>
+    <text x="906" y="89" class="tiny">Element Plus · Pinia · Vue Router</text>
+  </g>
+
+  <text x="64" y="158" class="label">PRESENTATION</text>
+  <g filter="url(#adminShadow)">
+    <rect x="60" y="174" width="650" height="234" rx="24" fill="#ffffff" stroke="#dfece2"/>
+    <text x="86" y="204" class="card-title">页面与交互层</text>
+    <text x="86" y="222" class="card-sub">路由级页面 · 通用布局 · 表单与表格 · 图表容器</text>
+    <g>
+      <rect x="84" y="242" width="134" height="64" rx="12" fill="#f2faf4" stroke="#dcece1"/>
+      <text x="151" y="266" text-anchor="middle" class="chip-strong">登录页</text>
+      <text x="151" y="283" text-anchor="middle" class="tiny">账号密码 + 验证码</text>
+      <rect x="228" y="242" width="134" height="64" rx="12" fill="#f2faf4" stroke="#dcece1"/>
+      <text x="295" y="266" text-anchor="middle" class="chip-strong">运营看板</text>
+      <text x="295" y="283" text-anchor="middle" class="tiny">指标 + ECharts</text>
+      <rect x="372" y="242" width="134" height="64" rx="12" fill="#f2faf4" stroke="#dcece1"/>
+      <text x="439" y="266" text-anchor="middle" class="chip-strong">审核治理</text>
+      <text x="439" y="283" text-anchor="middle" class="tiny">认证 / 举报 / 任务</text>
+      <rect x="516" y="242" width="170" height="64" rx="12" fill="#fff9e7" stroke="#f2e2b1"/>
+      <text x="601" y="266" text-anchor="middle" class="chip-strong">配置与权限</text>
+      <text x="601" y="283" text-anchor="middle" class="tiny">学校 / 分类 / 审计</text>
+    </g>
+    <g>
+      <rect x="84" y="318" width="180" height="58" rx="11" fill="#ffffff" stroke="#e4efe6"/>
+      <text x="100" y="340" class="chip-strong">Element Plus</text>
+      <text x="100" y="357" class="card-sub">表格 / 表单 / 弹窗</text>
+      <rect x="274" y="318" width="180" height="58" rx="11" fill="#ffffff" stroke="#e4efe6"/>
+      <text x="290" y="340" class="chip-strong">ECharts 5</text>
+      <text x="290" y="357" class="card-sub">趋势 / 分布 / 完成率</text>
+      <rect x="464" y="318" width="222" height="58" rx="11" fill="#ffffff" stroke="#e4efe6"/>
+      <text x="480" y="340" class="chip-strong">响应式布局</text>
+      <text x="480" y="357" class="card-sub">桌面优先 · 绿色暖黄主题</text>
+    </g>
+  </g>
+
+  <text x="736" y="158" class="label">STATE &amp; ACCESS</text>
+  <g filter="url(#adminShadow)">
+    <rect x="732" y="174" width="404" height="234" rx="24" fill="url(#adminGreen)"/>
+    <text x="758" y="204" class="white-title">应用状态与访问控制</text>
+    <text x="758" y="222" class="white-sub">前端路由守卫与后端权限共同约束</text>
+    <g>
+      <rect x="756" y="242" width="168" height="64" rx="12" fill="#ffffff" opacity="0.095"/>
+      <text x="772" y="266" class="white-title" style="font-size:11px">Pinia</text>
+      <text x="772" y="283" class="white-sub">登录态 · 用户信息</text>
+      <rect x="936" y="242" width="174" height="64" rx="12" fill="#ffffff" opacity="0.095"/>
+      <text x="952" y="266" class="white-title" style="font-size:11px">Vue Router</text>
+      <text x="952" y="283" class="white-sub">路由守卫 · 角色菜单</text>
+    </g>
+    <g>
+      <rect x="756" y="318" width="168" height="58" rx="11" fill="#ffffff" opacity="0.095"/>
+      <text x="772" y="340" class="white-title" style="font-size:11px">JWT</text>
+      <text x="772" y="357" class="white-sub">请求头鉴权</text>
+      <rect x="936" y="318" width="174" height="58" rx="11" fill="#ffffff" opacity="0.095"/>
+      <text x="952" y="340" class="white-title" style="font-size:11px">角色隔离</text>
+      <text x="952" y="357" class="white-sub">平台 / 学校管理员</text>
+    </g>
+  </g>
+
+  <text x="64" y="446" class="label">REQUEST PIPELINE</text>
+  <g filter="url(#adminShadow)">
+    <rect x="60" y="462" width="1080" height="108" rx="22" fill="#ffffff" stroke="#dfece2"/>
+    <g>
+      <rect x="84" y="484" width="152" height="64" rx="12" fill="#f2faf4" stroke="#dcece1"/>
+      <text x="160" y="507" text-anchor="middle" class="chip-strong">Axios 实例</text>
+      <text x="160" y="524" text-anchor="middle" class="tiny">统一 baseURL / 超时</text>
+      <path d="M240 516 H272" fill="none" stroke="#8ab99c" stroke-width="2" marker-end="url(#adminArrow)"/>
+      <rect x="276" y="484" width="174" height="64" rx="12" fill="#f2faf4" stroke="#dcece1"/>
+      <text x="363" y="507" text-anchor="middle" class="chip-strong">请求拦截</text>
+      <text x="363" y="524" text-anchor="middle" class="tiny">注入 JWT · 统一错误</text>
+      <path d="M454 516 H486" fill="none" stroke="#8ab99c" stroke-width="2" marker-end="url(#adminArrow)"/>
+      <rect x="490" y="484" width="220" height="64" rx="12" fill="#fff9e7" stroke="#f2e2b1"/>
+      <text x="600" y="507" text-anchor="middle" class="chip-strong">Gateway :8088</text>
+      <text x="600" y="524" text-anchor="middle" class="tiny">/api/v1/admin/**</text>
+      <path d="M714 516 H746" fill="none" stroke="#8ab99c" stroke-width="2" marker-end="url(#adminArrow)"/>
+      <rect x="750" y="484" width="174" height="64" rx="12" fill="#f2faf4" stroke="#dcece1"/>
+      <text x="837" y="507" text-anchor="middle" class="chip-strong">Spring Security</text>
+      <text x="837" y="524" text-anchor="middle" class="tiny">JWT 校验 · 角色鉴权</text>
+      <path d="M928 516 H960" fill="none" stroke="#8ab99c" stroke-width="2" marker-end="url(#adminArrow)"/>
+      <rect x="964" y="484" width="152" height="64" rx="12" fill="#f2faf4" stroke="#dcece1"/>
+      <text x="1040" y="507" text-anchor="middle" class="chip-strong">Admin API</text>
+      <text x="1040" y="524" text-anchor="middle" class="tiny">Controller → Service</text>
+    </g>
+  </g>
+
+  <text x="64" y="612" class="label">QUALITY GATE</text>
+  <g filter="url(#adminSoft)">
+    <rect x="60" y="628" width="1080" height="84" rx="20" fill="#ffffff" stroke="#dfece2"/>
+    <rect x="84" y="650" width="250" height="44" rx="10" fill="#f2faf4" stroke="#dcece1"/>
+    <text x="209" y="677" text-anchor="middle" class="chip">Vitest · 组件与逻辑单测</text>
+    <rect x="352" y="650" width="278" height="44" rx="10" fill="#fff9e7" stroke="#f2e2b1"/>
+    <text x="491" y="677" text-anchor="middle" class="chip">Playwright · 登录与关键流程冒烟</text>
+    <rect x="648" y="650" width="212" height="44" rx="10" fill="#f2faf4" stroke="#dcece1"/>
+    <text x="754" y="677" text-anchor="middle" class="chip">vue-tsc · 类型检查</text>
+    <rect x="878" y="650" width="238" height="44" rx="10" fill="#f2faf4" stroke="#dcece1"/>
+    <text x="997" y="677" text-anchor="middle" class="chip">Vite · 生产构建</text>
+  </g>
+
+  <g filter="url(#adminSoft)">
+    <rect x="60" y="736" width="1080" height="40" rx="12" fill="#fffdf4" stroke="#f1e6c4"/>
+    <text x="82" y="761" class="note">看板接口：GET /api/v1/admin/dashboard/metrics · 学校管理员仅统计本校数据 · 前端不保存权限真相，后端始终二次校验。</text>
+  </g>
+</svg>

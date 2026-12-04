@@ -16,6 +16,24 @@ tabs.forEach((tab) => {
   tab.addEventListener('click', () => activate(tab.dataset.target))
 })
 
+const architectureTabs = document.querySelectorAll('.architecture-tab')
+const architecturePanels = document.querySelectorAll('.architecture-panel')
+
+const activateArchitecture = (target) => {
+  architectureTabs.forEach((tab) => {
+    const active = tab.dataset.target === target
+    tab.classList.toggle('active', active)
+    tab.setAttribute('aria-selected', String(active))
+  })
+  architecturePanels.forEach((panel) => {
+    panel.classList.toggle('active', panel.id === `architecture-${target}`)
+  })
+}
+
+architectureTabs.forEach((tab) => {
+  tab.addEventListener('click', () => activateArchitecture(tab.dataset.target))
+})
+
 const revealTargets = document.querySelectorAll(
   '.feature, .flow-step, .screen, .tech-card, .cta'
 )
