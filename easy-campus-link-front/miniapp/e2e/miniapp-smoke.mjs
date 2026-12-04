@@ -26,6 +26,7 @@ const login = async (target, account) => {
   await inputs.nth(1).fill('password123')
   await target.getByText('进入校园小院', { exact: true }).click()
   await target.getByText('校园里的小事，交给同校的人').waitFor({ timeout: 20000 })
+  await target.locator('.uni-toast').waitFor({ state: 'hidden', timeout: 6000 }).catch(() => {})
   await target.waitForTimeout(800)
 }
 

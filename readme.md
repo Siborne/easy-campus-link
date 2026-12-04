@@ -2,13 +2,75 @@
 
 > 让同校同学的小需求和小技能，快速找到彼此。
 
-Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需要」和「Ta能帮」组织内容：有人发布需求，有人发布自己能提供的帮助，双方通过申请、匹配、开始、提交、确认、评价完成一次完整的互助。平台不接线上支付，悬赏积分只做站内激励，实际费用线下结算。界面采用清新绿与暖黄的渐变主题，管理端和小程序端保持一致的轻盈校园感。
+Easy Campus Link 是一个面向高校的校园互助平台。大厅用「Ta需要」和「Ta能帮」组织内容：有人发布需求，有人发布自己能提供的帮助，双方通过申请、匹配、开始、提交、确认、评价完成一次完整的互助。平台不接线上支付，悬赏积分只做站内激励，实际费用线下结算。
 
-项目为全量重构版本，包含 **后端 + 管理端 + 微信小程序（H5 调试）**，不是旧版原型。旧版仅保留在 `reference/` 作为只读参考。
+界面采用清新绿与暖黄的渐变主题，管理端和小程序端保持一致的轻盈校园感。
 
-![小程序首页](docs/screenshots/miniapp-home.png)
+[![Java](https://img.shields.io/badge/Java-21-2ea44f?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/21/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4-6db33f?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
+[![uni-app](https://img.shields.io/badge/uni--app-3-2b9939)](https://uniapp.dcloud.net.cn/)
+[![License](https://img.shields.io/badge/License-Private-f2c455)](#)
 
-## 已实现功能
+## 产品概览
+
+| 校园大厅 | 任务流程 | 运营后台 |
+|---|---|---|
+| 同校任务浏览、搜索、分类与图片展示 | 申请 → 匹配 → 开始 → 提交 → 确认 → 评价 | 看板、审核、举报、配置与权限管理 |
+
+| 积分与榜单 | 学生认证 | 消息通知 |
+|---|---|---|
+| 冻结、转移、积分账本、多维度排行榜 | 学号与凭证审核，认证身份优先展示 | 私信、WebSocket 实时推送、站内通知 |
+
+## 界面预览
+
+| Landing 页 |
+|---|
+| ![Landing 页](docs/screenshots/landing-home.png)<br>项目介绍与产品入口，直接打开 `landing/index.html` 即可预览 |
+
+### 管理端
+
+| 登录与看板 | 社区运营 |
+|---|---|
+| ![管理端登录](docs/screenshots/admin-login.png)<br>账号密码 + 图形验证码 | ![管理端数据看板](docs/screenshots/admin-dashboard.png)<br>ECharts 真实运营指标 |
+| ![管理端用户管理](docs/screenshots/admin-users.png)<br>用户与积分管理 | ![管理端任务管理](docs/screenshots/admin-tasks.png)<br>任务状态与强制关闭 |
+
+| 审核与治理 | 平台配置 |
+|---|---|
+| ![管理端学生认证](docs/screenshots/admin-certifications.png)<br>学生认证审核 | ![管理端举报处理](docs/screenshots/admin-reports.png)<br>举报处理 |
+| ![管理端公告管理](docs/screenshots/admin-announcements.png)<br>校园公告 | ![管理端榜单管理](docs/screenshots/admin-rankings.png)<br>多维度榜单 |
+
+| 学校与分类 | 系统与审计 |
+|---|---|
+| ![管理端学校管理](docs/screenshots/admin-schools.png)<br>学校与校园大使 | ![管理端分类管理](docs/screenshots/admin-categories.png)<br>大厅分类配置 |
+| ![管理端系统配置](docs/screenshots/admin-configs.png)<br>业务参数配置 | ![管理端审计日志](docs/screenshots/admin-audit.png)<br>关键操作留痕 |
+
+看板包含近 7 天发布趋势、任务状态分布、完成率和 `Ta需要 / Ta能帮` 数量，数据来自 `GET /api/v1/admin/dashboard/metrics`。学校管理员登录时自动只统计本校数据。
+
+### 小程序端
+
+| 登录与首页 | 大厅与详情 |
+|---|---|
+| ![小程序登录](docs/screenshots/miniapp-login.png)<br>账号登录、注册与微信登录 | ![小程序首页](docs/screenshots/miniapp-home.png)<br>公告、最新任务与快捷发布 |
+| ![小程序大厅](docs/screenshots/miniapp-hall.png)<br>Ta需要 / Ta能帮双分类 | ![小程序任务详情](docs/screenshots/miniapp-task-detail.png)<br>悬赏、期限与申请入口 |
+
+| 申请与发布 | 榜单与消息 |
+|---|---|
+| ![小程序申请列表](docs/screenshots/miniapp-applications.png)<br>申请人认证标识 | ![小程序发布](docs/screenshots/miniapp-publish.png)<br>发布需求或帮助 |
+| ![小程序榜单](docs/screenshots/miniapp-ranking.png)<br>积分 / 完成 / 好评榜 | ![小程序消息](docs/screenshots/miniapp-messages.png)<br>文字与图片私信 |
+
+| 个人中心与认证 | 任务与通知 |
+|---|---|
+| ![小程序个人中心](docs/screenshots/miniapp-profile.png)<br>积分、认证与设置 | ![小程序学生认证](docs/screenshots/miniapp-certification.png)<br>学号与凭证提交 |
+| ![小程序我的任务](docs/screenshots/miniapp-my-tasks.png)<br>发布、帮助与申请 | ![小程序通知](docs/screenshots/miniapp-notifications.png)<br>站内通知与未读状态 |
+
+未认证学生可以正常浏览、发布和接单，仅在申请列表中展示「未认证」标识：
+
+| 未认证学生主页 |
+|---|
+| ![小程序未认证主页](docs/screenshots/miniapp-unverified.png) |
+
+## 功能清单
 
 | 模块 | 能力 |
 |---|---|
@@ -38,84 +100,6 @@ OPEN → MATCHED → IN_PROGRESS → SUBMITTED → COMPLETED
   └─ SUBMITTED 超过自动确认时长后自动 COMPLETED
 ```
 
-## 界面预览
-
-### 管理端
-
-登录页（账号密码 + 图形验证码）：
-
-![管理端登录](docs/screenshots/admin-login.png)
-
-数据看板（ECharts 真实指标）：
-
-![管理端数据看板](docs/screenshots/admin-dashboard.png)
-
-看板包含近 7 天发布趋势、任务状态分布、完成率和 `Ta需要 / Ta能帮` 数量，数据来自 `GET /api/v1/admin/dashboard/metrics`。学校管理员登录时自动只统计本校数据。
-
-用户、任务与认证审核：
-
-![管理端用户管理](docs/screenshots/admin-users.png)
-
-![管理端任务管理](docs/screenshots/admin-tasks.png)
-
-![管理端学生认证](docs/screenshots/admin-certifications.png)
-
-举报、公告、学校、分类、榜单、配置与审计：
-
-![管理端举报处理](docs/screenshots/admin-reports.png)
-
-![管理端公告管理](docs/screenshots/admin-announcements.png)
-
-![管理端学校管理](docs/screenshots/admin-schools.png)
-
-![管理端分类管理](docs/screenshots/admin-categories.png)
-
-![管理端榜单管理](docs/screenshots/admin-rankings.png)
-
-![管理端系统配置](docs/screenshots/admin-configs.png)
-
-![管理端审计日志](docs/screenshots/admin-audit.png)
-
-### 小程序端
-
-登录 / 注册：
-
-![小程序登录](docs/screenshots/miniapp-login.png)
-
-首页与大厅：
-
-![小程序首页](docs/screenshots/miniapp-home.png)
-
-![小程序大厅](docs/screenshots/miniapp-hall.png)
-
-任务详情与申请列表（含认证标识）：
-
-![小程序任务详情](docs/screenshots/miniapp-task-detail.png)
-
-![小程序申请列表](docs/screenshots/miniapp-applications.png)
-
-发布、榜单、消息与个人中心：
-
-![小程序发布](docs/screenshots/miniapp-publish.png)
-
-![小程序榜单](docs/screenshots/miniapp-ranking.png)
-
-![小程序消息](docs/screenshots/miniapp-messages.png)
-
-![小程序个人中心](docs/screenshots/miniapp-profile.png)
-
-学生认证、我的任务与通知：
-
-![小程序学生认证](docs/screenshots/miniapp-certification.png)
-
-![小程序我的任务](docs/screenshots/miniapp-my-tasks.png)
-
-![小程序通知](docs/screenshots/miniapp-notifications.png)
-
-未认证学生主页（可正常浏览和接单，仅展示「未认证」标识）：
-
-![小程序未认证主页](docs/screenshots/miniapp-unverified.png)
-
 ## 技术架构
 
 ```text
@@ -127,8 +111,6 @@ OPEN → MATCHED → IN_PROGRESS → SUBMITTED → COMPLETED
 ```
 
 采用模块化单体 + 独立网关。业务代码保留清晰边界，但首版不拆成微服务，方便本地开发与联调。
-
-### 后端模块
 
 | 模块 | 职责 |
 |---|---|
@@ -155,9 +137,13 @@ easy-campus-link/
 │   └── miniapp/               # uni-app + Vue 3 + TypeScript
 ├── docker/                    # MySQL / Redis / SeaweedFS / MailHog
 ├── docs/                      # 产品范围、架构、DDL 审查、截图
-├── scripts/                   # 本地启动脚本
-└── reference/                 # 旧版只读参考，可整体删除
+├── landing/                   # 静态产品介绍页
+└── scripts/                   # 本地启动脚本
 ```
+
+### Landing 页
+
+`landing/index.html` 是独立静态页面，无需构建。直接双击打开即可，也可以部署到任意静态托管服务。
 
 ## 快速启动
 
@@ -183,7 +169,7 @@ $env:JAVA_HOME = 'C:\MyWindows\Study\jvms_v2.1.6_386\store\jdk-21'
 .\scripts\start-infra.ps1
 ```
 
-Compose 项目名为 `easy-campus-link`，Docker Desktop 会把 MySQL、Redis、SeaweedFS 显示为一组。首次启动会自动创建数据库、桶 `campus`，并配置公开读取策略。
+Compose 项目名为 `easy-campus-link`，Docker Desktop 会把 MySQL、Redis、SeaweedFS、MailHog 显示为一组。首次启动会自动创建数据库、桶 `campus`，并配置公开读取策略。
 
 | 服务 | 地址 | 账号 |
 |---|---|---|
@@ -276,8 +262,6 @@ pnpm build:mp-weixin
 小程序演示数据包含：8 个任务（开放、匹配、进行中、已完成、已取消）、2 条待审核认证、2 条待处理举报、任务申请、留言、评价、私信、通知和审计记录。
 
 ## 验收路径
-
-建议按以下顺序实际点一遍，覆盖主要业务流程。
 
 ### 小程序端
 
@@ -374,7 +358,7 @@ $env:JAVA_HOME='C:\MyWindows\Study\jvms_v2.1.6_386\store\jdk-21'
 & 'C:\MyWindows\Study\apache-maven-3.9.9\bin\mvn.cmd' test
 ```
 
-集成测试覆盖：NEED 全流程、OFFER 全流程、积分冻结/解冻/转移、非法状态、取消、双端评价、评论软删除、管理员配置与审计、学校管理员跨校隔离、图片消息。
+集成测试覆盖：NEED 全流程、OFFER 全流程、积分冻结/解冻/转移、非法状态、取消、双端评价、评论软删除、管理员配置与审计、学校管理员跨校隔离、图片消息、验证码。
 
 ### 管理端
 
@@ -419,6 +403,9 @@ pnpm test:e2e
 - 为微信订阅消息接入真实模板和发送通道。
 - 建议在网关增加限流、HTTPS、访问日志和健康检查。
 
-## 旧版参考
+## 项目文档
 
-`reference/` 仅作只读参考，不参与构建、测试和运行；确认不再需要后可整体删除。
+- [产品范围与业务规则](docs/product-scope.md)
+- [技术架构](docs/architecture.md)
+- [DDL 审查与修正](docs/ddl-review.md)
+- [ER 图](docs/er-diagram.md)
